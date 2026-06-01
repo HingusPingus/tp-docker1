@@ -6,8 +6,8 @@ class ApiController < ApplicationController
 
   # GET /db-status
   def db_status
-    result = ActiveRecord::Base.connection.execute("SELECT NOW()").first
-    render json: { db_time: result["now"] }, status: :ok
+    results = ActiveRecord::Base.connection.select_all("SELECT NOW() AS db_time")
+    render json: { db_time: results.first["db_time"] }, status: :ok
   rescue => e
     render json: { status: "error", message: e.message }, status: :service_unavailable
   end
